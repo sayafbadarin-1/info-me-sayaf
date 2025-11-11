@@ -1,0 +1,129 @@
+:root {
+  /* خلفية رمادية أنيقة من البداية */
+  --bg: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+  --text: #222;
+  --card-bg: rgba(255,255,255,0.6);
+  --shadow: rgba(0,0,0,0.1);
+}
+
+/* الوضع الليلي */
+body.dark {
+  --bg: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --text: #eee;
+  --card-bg: rgba(255,255,255,0.08);
+  --shadow: rgba(255,255,255,0.12);
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Tajawal', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: background 0.8s;
+}
+
+/* أزرار التحكم */
+.controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.controls button {
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.controls button:hover {
+  background: rgba(0,0,0,0.4);
+}
+
+/* البطاقة */
+.card {
+  text-align: center;
+  background: var(--card-bg);
+  padding: 40px 60px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px var(--shadow);
+  backdrop-filter: blur(10px);
+  max-width: 340px;
+  transition: all 0.4s ease;
+}
+
+.profile {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  object-fit: cover;
+  margin-bottom: 15px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+.name {
+  font-size: 1.9em;
+  margin-bottom: 10px;
+}
+
+.about {
+  margin-bottom: 25px;
+  font-size: 1em;
+}
+
+/* أزرار الروابط */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 0;
+  border-radius: 12px;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  animation: pulse 1.6s infinite;
+}
+
+/* ألوان الأزرار */
+.instagram { background: #E1306C; }
+.snapchat { background: #FFFC00; color: #000; }
+.whatsapp { background: #25D366; }
+
+/* تأثير النبض الجميل */
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+
+/* نص التوقيع */
+footer {
+  margin-top: 20px;
+  font-size: 0.9em;
+  opacity: 0.85;
+  letter-spacing: 1px;
+  color: var(--text);
+}
